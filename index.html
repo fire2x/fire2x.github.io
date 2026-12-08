@@ -10,7 +10,7 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;600;700&family=Manrope:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&family=Noto+Sans+TC:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 
 <style>
 :root {
@@ -25,7 +25,11 @@
   --max: 1200px;
 }
 
-* { box-sizing: border-box; margin: 0; padding: 0; }
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
 
 html {
   scroll-behavior: smooth;
@@ -40,8 +44,14 @@ body {
   overflow-x: hidden;
 }
 
-a { color: inherit; text-decoration: none; }
-button { font: inherit; }
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font: inherit;
+}
 
 ::selection {
   background: var(--gold);
@@ -60,6 +70,10 @@ button { font: inherit; }
   font-weight: 700;
   letter-spacing: .2em;
   text-transform: uppercase;
+}
+
+.gold {
+  color: var(--gold-light);
 }
 
 .section {
@@ -89,9 +103,8 @@ button { font: inherit; }
   font-size: 14px;
 }
 
-.gold { color: var(--gold-light); }
+/* NAVIGATION */
 
-/* Navigation */
 header {
   position: fixed;
   z-index: 100;
@@ -142,7 +155,9 @@ header.scrolled {
   transition: color .3s;
 }
 
-.nav-links a:hover { color: var(--gold-light); }
+.nav-links a:hover {
+  color: var(--gold-light);
+}
 
 .menu-toggle {
   display: none;
@@ -153,7 +168,8 @@ header.scrolled {
   cursor: pointer;
 }
 
-/* Hero */
+/* HERO */
+
 .hero {
   min-height: 790px;
   padding: 150px 0 90px;
@@ -175,8 +191,9 @@ header.scrolled {
   top: 10%;
   border: 1px solid rgba(255,255,255,.045);
   border-radius: 50%;
-  box-shadow: 0 0 0 70px rgba(255,255,255,.012),
-              0 0 0 140px rgba(255,255,255,.009);
+  box-shadow:
+    0 0 0 70px rgba(255,255,255,.012),
+    0 0 0 140px rgba(255,255,255,.009);
   pointer-events: none;
 }
 
@@ -189,7 +206,10 @@ header.scrolled {
   z-index: 2;
 }
 
-.hero-copy { position: relative; z-index: 2; }
+.hero-copy {
+  position: relative;
+  z-index: 2;
+}
 
 .hero-kicker {
   display: flex;
@@ -287,12 +307,26 @@ header.scrolled {
   color: var(--gold-light);
 }
 
+/* 3D HERO VISUAL */
+
 .hero-visual {
-  min-height: 500px;
+  min-height: 520px;
   position: relative;
   display: flex;
   justify-content: center;
   align-items: center;
+  isolation: isolate;
+  overflow: visible;
+}
+
+#orbCanvas {
+  position: absolute;
+  inset: -8% -12%;
+  width: 124%;
+  height: 116%;
+  z-index: 1;
+  pointer-events: none;
+  opacity: .92;
 }
 
 .portrait-frame {
@@ -306,7 +340,7 @@ header.scrolled {
   content: "";
   position: absolute;
   inset: 16px -16px -16px 16px;
-  border: 1px solid rgba(187,167,126,.55);
+  border: 1px solid rgba(187,167,126,.45);
   z-index: -1;
 }
 
@@ -326,7 +360,8 @@ header.scrolled {
   padding: 9px 14px;
   background: rgba(16,18,20,.8);
   color: #eee;
-  font-size: 11px;
+  font-family: "Manrope", sans-serif;
+  font-size: 10px;
   letter-spacing: .08em;
   backdrop-filter: blur(10px);
 }
@@ -334,25 +369,18 @@ header.scrolled {
 .orb-label {
   position: absolute;
   right: -5px;
-  top: 8%;
+  top: 5%;
   width: 160px;
   color: var(--gold);
   font-family: "Manrope", sans-serif;
   font-size: 10px;
   letter-spacing: .16em;
   text-align: right;
+  z-index: 3;
 }
 
-#orbCanvas {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  pointer-events: none;
-  z-index: 1;
-}
+/* INFO STRIP */
 
-/* Intro strip */
 .intro-strip {
   border-top: 1px solid var(--line);
   border-bottom: 1px solid var(--line);
@@ -371,8 +399,13 @@ header.scrolled {
   border-right: 1px solid var(--line);
 }
 
-.strip-item:first-child { padding-left: 0; }
-.strip-item:last-child { border: 0; }
+.strip-item:first-child {
+  padding-left: 0;
+}
+
+.strip-item:last-child {
+  border: 0;
+}
 
 .strip-item strong {
   display: block;
@@ -387,7 +420,8 @@ header.scrolled {
   font-size: 11px;
 }
 
-/* About */
+/* ABOUT */
+
 .about-grid {
   display: grid;
   grid-template-columns: .8fr 1.2fr;
@@ -434,7 +468,8 @@ header.scrolled {
   font-size: 13px;
 }
 
-/* Expertise */
+/* EXPERTISE */
+
 .expertise {
   background: #15181b;
 }
@@ -485,7 +520,8 @@ header.scrolled {
   font-size: 18px;
 }
 
-/* Philosophy statement */
+/* STATEMENT */
+
 .statement {
   padding: 115px 0;
   border-bottom: 1px solid var(--line);
@@ -497,7 +533,9 @@ header.scrolled {
   text-align: center;
 }
 
-.statement .eyebrow { margin-bottom: 28px; }
+.statement .eyebrow {
+  margin-bottom: 28px;
+}
 
 .statement h2 {
   font-size: clamp(28px, 5vw, 54px);
@@ -506,7 +544,9 @@ header.scrolled {
   letter-spacing: -.04em;
 }
 
-.statement h2 span { color: var(--gold-light); }
+.statement h2 span {
+  color: var(--gold-light);
+}
 
 .statement p {
   color: var(--muted);
@@ -514,7 +554,8 @@ header.scrolled {
   margin-top: 25px;
 }
 
-/* Certificates */
+/* CERTIFICATES */
+
 .certificate-grid {
   display: grid;
   grid-template-columns: repeat(5, 1fr);
@@ -555,7 +596,8 @@ header.scrolled {
   font-size: 10px;
 }
 
-/* Timeline */
+/* TIMELINE */
+
 .experience {
   background: #15181b;
 }
@@ -572,7 +614,9 @@ header.scrolled {
   padding: 0 0 42px;
 }
 
-.timeline-item:last-child { padding-bottom: 0; }
+.timeline-item:last-child {
+  padding-bottom: 0;
+}
 
 .timeline-item::before {
   content: "";
@@ -598,7 +642,8 @@ header.scrolled {
   line-height: 2;
 }
 
-/* Gallery */
+/* GALLERY */
+
 .gallery-grid {
   display: grid;
   grid-template-columns: 1.15fr .85fr;
@@ -642,9 +687,12 @@ header.scrolled {
   font-size: 12px;
 }
 
-.gallery-main img { min-height: 560px; }
+.gallery-main img {
+  min-height: 560px;
+}
 
-/* Learning */
+/* LEARNING */
+
 .learning-grid {
   display: grid;
   grid-template-columns: repeat(5, 1fr);
@@ -658,7 +706,9 @@ header.scrolled {
   border-right: 1px solid var(--line);
 }
 
-.learning-step:last-child { border: 0; }
+.learning-step:last-child {
+  border: 0;
+}
 
 .learning-step .num {
   color: var(--gold);
@@ -678,7 +728,8 @@ header.scrolled {
   line-height: 1.9;
 }
 
-/* Feature */
+/* FEATURE */
+
 .feature {
   background: #15181b;
 }
@@ -693,7 +744,9 @@ header.scrolled {
   transition: border .3s;
 }
 
-.feature-box:hover { border-color: rgba(187,167,126,.6); }
+.feature-box:hover {
+  border-color: rgba(187,167,126,.6);
+}
 
 .feature-box h3 {
   font-size: 24px;
@@ -714,7 +767,8 @@ header.scrolled {
   padding-bottom: 7px;
 }
 
-/* Footer */
+/* FOOTER */
+
 footer {
   padding: 55px 0 35px;
   background: #0c0e10;
@@ -760,7 +814,8 @@ footer {
   gap: 20px;
 }
 
-/* Scroll reveal */
+/* SCROLL REVEAL */
+
 .reveal {
   opacity: 0;
   transform: translateY(24px);
@@ -772,27 +827,71 @@ footer {
   transform: translateY(0);
 }
 
-.delay-1 { transition-delay: .12s; }
-.delay-2 { transition-delay: .22s; }
-.delay-3 { transition-delay: .32s; }
-
-/* Responsive */
-@media (max-width: 900px) {
-  .hero-grid { grid-template-columns: 1fr  .8fr; gap: 20px; }
-  .hero-visual { min-height: 410px; }
-  .about-grid { gap: 40px; }
-  .expertise-grid { grid-template-columns: repeat(2, 1fr); }
-  .certificate-grid { grid-template-columns: repeat(3, 1fr); }
-  .learning-grid { grid-template-columns: repeat(3, 1fr); }
-  .learning-step:nth-child(3) { border-right: 0; }
-  .learning-step:nth-child(n+4) { border-top: 1px solid var(--line); }
+.delay-1 {
+  transition-delay: .12s;
 }
 
+.delay-2 {
+  transition-delay: .22s;
+}
+
+/* TABLET */
+
+@media (max-width: 900px) {
+  .hero-grid {
+    grid-template-columns: 1fr .8fr;
+    gap: 20px;
+  }
+
+  .hero-visual {
+    min-height: 410px;
+  }
+
+  .about-grid {
+    gap: 40px;
+  }
+
+  .expertise-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .certificate-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .learning-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .learning-step:nth-child(3) {
+    border-right: 0;
+  }
+
+  .learning-step:nth-child(n+4) {
+    border-top: 1px solid var(--line);
+  }
+}
+
+/* MOBILE */
+
 @media (max-width: 640px) {
-  .container, .nav { width: min(100% - 36px, var(--max)); }
-  .section { padding: 85px 0; }
-  .nav { height: 68px; }
-  .menu-toggle { display: block; }
+  .container,
+  .nav {
+    width: min(100% - 36px, var(--max));
+  }
+
+  .section {
+    padding: 85px 0;
+  }
+
+  .nav {
+    height: 68px;
+  }
+
+  .menu-toggle {
+    display: block;
+  }
+
   .nav-links {
     display: none;
     position: absolute;
@@ -805,55 +904,169 @@ footer {
     flex-direction: column;
     gap: 18px;
   }
-  .nav-links.open { display: flex; }
-  .hero { padding: 120px 0 65px; min-height: auto; }
-  .hero-grid { grid-template-columns: 1fr; }
-  .hero h1 { font-size: 62px; }
-  .hero h1 .en { font-size: 43px; }
-  .hero-visual { min-height: 440px; margin-top: 20px; }
-  .portrait-frame { width: min(300px, 78%); }
-  .orb-label { right: 0; top: 2%; }
-  .strip-inner { grid-template-columns: 1fr; padding: 15px 0; }
-  .strip-item, .strip-item:first-child {
+
+  .nav-links.open {
+    display: flex;
+  }
+
+  .hero {
+    padding: 120px 0 65px;
+    min-height: auto;
+  }
+
+  .hero-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .hero h1 {
+    font-size: 62px;
+  }
+
+  .hero h1 .en {
+    font-size: 43px;
+  }
+
+  .hero-visual {
+    min-height: 440px;
+    margin-top: 20px;
+  }
+
+  .portrait-frame {
+    width: min(300px, 78%);
+  }
+
+  .orb-label {
+    right: 0;
+    top: 2%;
+  }
+
+  #orbCanvas {
+    inset: -5% -10%;
+    width: 120%;
+    height: 110%;
+  }
+
+  .strip-inner {
+    grid-template-columns: 1fr;
+    padding: 15px 0;
+  }
+
+  .strip-item,
+  .strip-item:first-child {
     padding: 15px 0;
     border-right: 0;
     border-bottom: 1px solid var(--line);
   }
-  .strip-item:last-child { border-bottom: 0; }
-  .section-heading { display: block; margin-bottom: 35px; }
-  .section-heading p { margin-top: 18px; }
-  .about-grid { grid-template-columns: 1fr; gap: 20px; }
-  .about-side { min-height: 70px; }
+
+  .strip-item:last-child {
+    border-bottom: 0;
+  }
+
+  .section-heading {
+    display: block;
+    margin-bottom: 35px;
+  }
+
+  .section-heading p {
+    margin-top: 18px;
+  }
+
+  .about-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .about-side {
+    min-height: 70px;
+  }
+
   .about-side .vertical-text {
     writing-mode: horizontal-tb;
     position: static;
     font-size: 48px;
   }
-  .expertise-grid { grid-template-columns: 1fr; }
-  .expertise-card { min-height: 205px; }
-  .statement { padding: 85px 0; }
-  .certificate-grid { grid-template-columns: repeat(2, 1fr); }
-  .certificate { min-height: 165px; }
-  .gallery-grid { grid-template-columns: 1fr; }
-  .gallery-main img { min-height: 300px; }
-  .gallery-item img { min-height: 240px; }
-  .learning-grid { grid-template-columns: 1fr 1fr; }
-  .learning-step:nth-child(3) { border-right: 1px solid var(--line); }
-  .learning-step:nth-child(even) { border-right: 0; }
-  .learning-step:nth-child(n+3) { border-top: 1px solid var(--line); }
-  .feature-box { grid-template-columns: 1fr; padding: 28px; }
-  .feature-link { justify-self: start; }
-  .footer-top { flex-direction: column; }
-  .footer-bottom { flex-direction: column; }
+
+  .expertise-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .expertise-card {
+    min-height: 205px;
+  }
+
+  .statement {
+    padding: 85px 0;
+  }
+
+  .certificate-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .certificate {
+    min-height: 165px;
+  }
+
+  .gallery-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .gallery-main img {
+    min-height: 300px;
+  }
+
+  .gallery-item img {
+    min-height: 240px;
+  }
+
+  .learning-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .learning-step:nth-child(3) {
+    border-right: 1px solid var(--line);
+  }
+
+  .learning-step:nth-child(even) {
+    border-right: 0;
+  }
+
+  .learning-step:nth-child(n+3) {
+    border-top: 1px solid var(--line);
+  }
+
+  .feature-box {
+    grid-template-columns: 1fr;
+    padding: 28px;
+  }
+
+  .feature-link {
+    justify-self: start;
+  }
+
+  .footer-top {
+    flex-direction: column;
+  }
+
+  .footer-bottom {
+    flex-direction: column;
+  }
 }
 
+/* REDUCED MOTION */
+
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
+  *,
+  *::before,
+  *::after {
     scroll-behavior: auto !important;
     animation-duration: .01ms !important;
     transition-duration: .01ms !important;
   }
-  .reveal { opacity: 1; transform: none; }
+
+  .reveal {
+    opacity: 1;
+    transform: none;
+  }
 }
 </style>
 </head>
@@ -863,7 +1076,15 @@ footer {
 <header id="header">
   <nav class="nav">
     <a href="#home" class="brand">KUN-YEN TSAI <span>／ DIGITAL</span></a>
-    <button class="menu-toggle" id="menuToggle" aria-label="開啟選單">☰</button>
+
+    <button
+      class="menu-toggle"
+      id="menuToggle"
+      aria-label="開啟選單"
+      aria-expanded="false">
+      ☰
+    </button>
+
     <ul class="nav-links" id="navLinks">
       <li><a href="#about">關於蔡老師</a></li>
       <li><a href="#expertise">專業領域</a></li>
@@ -879,103 +1100,136 @@ footer {
 <!-- HERO -->
 <section class="hero" id="home">
   <div class="container hero-grid">
+
     <div class="hero-copy">
-      <div class="hero-kicker">DIGITAL INTEGRATION & APPLICATION</div>
+      <div class="hero-kicker">
+        DIGITAL INTEGRATION & APPLICATION
+      </div>
+
       <h1>
         數位整合
         <span class="en">APPLICATION.</span>
       </h1>
+
       <p class="hero-description">
         融合視覺設計、網頁技術與資訊應用，
         以跨領域整合思維連結創意與實務，
         讓數位技術成為解決問題、創造價值的力量。
       </p>
+
       <div class="hero-tags">
         <span>視覺傳達設計</span>
         <span>網頁技術</span>
         <span>資訊應用</span>
         <span>職業訓練</span>
       </div>
+
       <div class="hero-actions">
-        <a href="#about" class="btn btn-primary">認識蔡老師 <span>↗</span></a>
-        <a href="#expertise" class="btn btn-outline">探索專業領域 <span>↓</span></a>
+        <a href="#about" class="btn btn-primary">
+          認識蔡老師 <span>↗</span>
+        </a>
+        <a href="#expertise" class="btn btn-outline">
+          探索專業領域 <span>↓</span>
+        </a>
       </div>
     </div>
 
     <div class="hero-visual">
-      <canvas id="orbCanvas"></canvas>
-      <div class="orb-label">DESIGN × TECHNOLOGY<br>× EDUCATION</div>
+      <canvas id="orbCanvas" aria-hidden="true"></canvas>
+
+      <div class="orb-label">
+        DESIGN × TECHNOLOGY<br>
+        × EDUCATION
+      </div>
+
       <div class="portrait-frame">
         <img
           src="https://course.taiwanjobs.gov.tw/Content/Uploads/Celebrity/ed75dd66-e65e-4e37-a858-bcf61399324b/e5786ddc-4f7f-49b0-a9d0-0affa1f2b144.webp"
           alt="蔡坤炎老師個人照片"
           fetchpriority="high">
-        <div class="portrait-caption">KUN-YEN TSAI / PROFESSIONAL PROFILE</div>
+
+        <div class="portrait-caption">
+          KUN-YEN TSAI / PROFESSIONAL PROFILE
+        </div>
       </div>
     </div>
+
   </div>
 </section>
 
 <!-- INFO STRIP -->
 <div class="intro-strip">
   <div class="container strip-inner">
+
     <div class="strip-item">
       <strong>15+ YEARS</strong>
       <span>投入職業訓練領域逾 15 年</span>
     </div>
+
     <div class="strip-item">
       <strong>05 CERTIFICATIONS</strong>
       <span>五張乙級技術士證照</span>
     </div>
+
     <div class="strip-item">
       <strong>DESIGN × IT</strong>
       <span>設計與資訊技術跨域整合</span>
     </div>
+
   </div>
 </div>
 
 <!-- ABOUT -->
 <section class="section" id="about">
   <div class="container about-grid">
+
     <div class="about-side reveal">
       <div class="eyebrow">01 / ABOUT</div>
       <div class="vertical-text">PROFILE</div>
     </div>
+
     <div class="about-content reveal delay-1">
       <h3>
         以設計為起點，<br>
         以技術為工具，<br>
         <span class="gold">以整合創造更多可能。</span>
       </h3>
+
       <p>
         蔡坤炎老師現任勞動部勞動力發展署北分署副訓練師兼股長，
         投入職業訓練領域逾 15 年，專業涵蓋視覺傳達設計、
         網頁設計與資訊技術應用。
       </p>
+
       <p>
         曾任業界網頁設計師，累積設計與網站實務經驗後，
         投入職業訓練工作，長期從事網頁設計教學、
         學員實作指導與技能競賽培訓。
       </p>
+
       <p>
         透過跨領域知識整合，將設計思維、數位工具與實務需求相互連結，
         協助學員建立專業能力，將所學應用於真實情境。
       </p>
+
       <div class="about-signature">
         現任職務｜勞動部勞動力發展署北分署副訓練師兼股長
       </div>
     </div>
+
   </div>
 </section>
 
 <!-- EXPERTISE -->
 <section class="section expertise" id="expertise">
   <div class="container">
+
     <div class="section-heading reveal">
       <div>
         <div class="eyebrow">02 / EXPERTISE</div>
         <h2>專業領域<span class="gold">．</span></h2>
       </div>
+
       <p>
         從視覺溝通到資訊技術，整合多元專業能力，
         將創意構想轉化為可實踐的數位成果。
@@ -983,47 +1237,67 @@ footer {
     </div>
 
     <div class="expertise-grid">
+
       <article class="expertise-card reveal">
         <div class="expertise-number">01 / DESIGN</div>
         <div class="arrow">↗</div>
         <h3>視覺傳達設計</h3>
-        <p>平面設計、版面編排、色彩應用、影像處理與視覺溝通，建立清晰且具美感的視覺表達。</p>
+        <p>
+          平面設計、版面編排、色彩應用、影像處理與視覺溝通，
+          建立清晰且具美感的視覺表達。
+        </p>
       </article>
 
       <article class="expertise-card reveal delay-1">
         <div class="expertise-number">02 / WEB</div>
         <div class="arrow">↗</div>
         <h3>網頁設計與前端開發</h3>
-        <p>網頁規劃、介面設計與前端實作，整合網頁技術與使用者需求，打造實用的數位服務。</p>
+        <p>
+          網頁規劃、介面設計與前端實作，
+          整合網頁技術與使用者需求，打造實用的數位服務。
+        </p>
       </article>
 
       <article class="expertise-card reveal delay-2">
         <div class="expertise-number">03 / IT</div>
         <div class="arrow">↗</div>
         <h3>資訊技術與網路應用</h3>
-        <p>網路架設、電腦軟體應用與硬體裝修，建立資訊技術基礎與系統整合能力。</p>
+        <p>
+          網路架設、電腦軟體應用與硬體裝修，
+          建立資訊技術基礎與系統整合能力。
+        </p>
       </article>
 
       <article class="expertise-card reveal">
         <div class="expertise-number">04 / PRINT</div>
         <div class="arrow">↗</div>
         <h3>印前製程與數位出版</h3>
-        <p>數位圖文處理、印前製作、檔案完稿與印刷流程，連結數位設計與實體輸出。</p>
+        <p>
+          數位圖文處理、印前製作、檔案完稿與印刷流程，
+          連結數位設計與實體輸出。
+        </p>
       </article>
 
       <article class="expertise-card reveal delay-1">
         <div class="expertise-number">05 / EDUCATION</div>
         <div class="arrow">↗</div>
         <h3>職業訓練與技能培育</h3>
-        <p>網頁設計教學、專題實作、學員輔導與技能競賽培訓，協助學員累積就業所需能力。</p>
+        <p>
+          網頁設計教學、專題實作、學員輔導與技能競賽培訓，
+          協助學員累積就業所需能力。
+        </p>
       </article>
 
       <article class="expertise-card reveal delay-2">
         <div class="expertise-number">06 / INTEGRATION</div>
         <div class="arrow">↗</div>
         <h3>數位整合應用</h3>
-        <p>整合設計、程式與數位工具，從需求分析到實際執行，將技術轉化為具體應用。</p>
+        <p>
+          整合設計、程式與數位工具，從需求分析到實際執行，
+          將技術轉化為具體應用。
+        </p>
       </article>
+
     </div>
   </div>
 </section>
@@ -1031,52 +1305,71 @@ footer {
 <!-- STATEMENT -->
 <section class="statement">
   <div class="container statement-inner reveal">
-    <div class="eyebrow">DESIGN THINKING / DIGITAL PRACTICE</div>
+
+    <div class="eyebrow">
+      DESIGN THINKING / DIGITAL PRACTICE
+    </div>
+
     <h2>
       不只是學會工具，<br>
       更要懂得如何<span>整合應用</span>。
     </h2>
-    <p>讓設計與技術相互協作，讓學習成果真正走進實務。</p>
+
+    <p>
+      讓設計與技術相互協作，讓學習成果真正走進實務。
+    </p>
+
   </div>
 </section>
 
 <!-- CERTIFICATES -->
 <section class="section" id="certificates">
   <div class="container">
+
     <div class="section-heading reveal">
       <div>
         <div class="eyebrow">03 / CERTIFICATIONS</div>
         <h2>專業技術證照<span class="gold">．</span></h2>
       </div>
-      <p>以專業技能檢定累積技術實力，展現跨領域的專業基礎。</p>
+
+      <p>
+        以專業技能檢定累積技術實力，
+        展現跨領域的專業基礎。
+      </p>
     </div>
 
     <div class="certificate-grid">
+
       <article class="certificate reveal">
         <small>LEVEL B / 01</small>
         <h3>視覺傳達設計<br>（平面設計）</h3>
         <p>乙級技術士</p>
       </article>
+
       <article class="certificate reveal delay-1">
         <small>LEVEL B / 02</small>
         <h3>印前製程</h3>
         <p>乙級技術士</p>
       </article>
+
       <article class="certificate reveal delay-2">
         <small>LEVEL B / 03</small>
         <h3>網路架設</h3>
         <p>乙級技術士</p>
       </article>
+
       <article class="certificate reveal">
         <small>LEVEL B / 04</small>
         <h3>電腦軟體應用</h3>
         <p>乙級技術士</p>
       </article>
+
       <article class="certificate reveal delay-1">
         <small>LEVEL B / 05</small>
         <h3>電腦硬體裝修</h3>
         <p>乙級技術士</p>
       </article>
+
     </div>
   </div>
 </section>
@@ -1084,31 +1377,53 @@ footer {
 <!-- EXPERIENCE -->
 <section class="section experience">
   <div class="container">
+
     <div class="section-heading reveal">
       <div>
         <div class="eyebrow">04 / EXPERIENCE</div>
         <h2>專業歷程<span class="gold">．</span></h2>
       </div>
-      <p>從業界設計實務走向職業訓練，持續連結產業需求與人才培育。</p>
+
+      <p>
+        從業界設計實務走向職業訓練，
+        持續連結產業需求與人才培育。
+      </p>
     </div>
 
     <div class="timeline">
+
       <div class="timeline-item reveal">
         <h3>業界網頁設計實務</h3>
-        <p>曾任網頁設計師，累積網站設計、網頁製作與數位應用相關實務經驗。</p>
+        <p>
+          曾任網頁設計師，累積網站設計、
+          網頁製作與數位應用相關實務經驗。
+        </p>
       </div>
+
       <div class="timeline-item reveal">
         <h3>投入職業訓練領域</h3>
-        <p>將業界實務經驗帶入職業訓練，長期從事網頁設計教學與專業技能培育。</p>
+        <p>
+          將業界實務經驗帶入職業訓練，
+          長期從事網頁設計教學與專業技能培育。
+        </p>
       </div>
+
       <div class="timeline-item reveal">
         <h3>學員實作與技能競賽培訓</h3>
-        <p>透過專題實作、問題解決與競賽訓練，協助學員強化專業能力與實務應用。</p>
+        <p>
+          透過專題實作、問題解決與競賽訓練，
+          協助學員強化專業能力與實務應用。
+        </p>
       </div>
+
       <div class="timeline-item reveal">
         <h3>數位整合與創新應用</h3>
-        <p>持續關注數位技術與產業趨勢，探索設計、程式及 AI 工具在實務場域的整合應用。</p>
+        <p>
+          持續關注數位技術與產業趨勢，
+          探索設計、程式及 AI 工具在實務場域的整合應用。
+        </p>
       </div>
+
     </div>
   </div>
 </section>
@@ -1116,30 +1431,43 @@ footer {
 <!-- TEACHING GALLERY -->
 <section class="section" id="teaching">
   <div class="container">
+
     <div class="section-heading reveal">
       <div>
         <div class="eyebrow">05 / TEACHING MOMENTS</div>
         <h2>教學紀錄<span class="gold">．</span></h2>
       </div>
-      <p>以實作為核心，從觀念建立到實際操作，陪伴學員逐步累積專業能力。</p>
+
+      <p>
+        以實作為核心，從觀念建立到實際操作，
+        陪伴學員逐步累積專業能力。
+      </p>
     </div>
 
     <div class="gallery-grid">
+
       <figure class="gallery-item gallery-main reveal">
         <img
           src="https://course.taiwanjobs.gov.tw/Content/Uploads/Editor/71ac9524-b97a-4ef8-93b6-1414306811e7.webp"
           alt="蔡老師指導學員編寫網頁程式碼"
           loading="lazy">
-        <figcaption>蔡老師指導學員編寫網頁程式碼</figcaption>
+
+        <figcaption>
+          蔡老師指導學員編寫網頁程式碼
+        </figcaption>
       </figure>
 
       <div class="gallery-column">
+
         <figure class="gallery-item reveal delay-1">
           <img
             src="https://course.taiwanjobs.gov.tw/Content/Uploads/Editor/d5687490-d2f8-4e7c-a86a-d62b1570a53b.webp"
             alt="蔡老師在課堂中指導學員操作"
             loading="lazy">
-          <figcaption>蔡老師在課堂中指導學員操作，協助掌握實作重點</figcaption>
+
+          <figcaption>
+            蔡老師在課堂中指導學員操作，協助掌握實作重點
+          </figcaption>
         </figure>
 
         <figure class="gallery-item reveal delay-2">
@@ -1147,8 +1475,12 @@ footer {
             src="https://course.taiwanjobs.gov.tw/Content/Uploads/Editor/916a75f6-4b76-4afc-8682-8e51caaa440c.webp"
             alt="蔡老師指導學員進行網頁設計實作"
             loading="lazy">
-          <figcaption>課堂中，蔡老師指導學員進行網頁設計實作</figcaption>
+
+          <figcaption>
+            課堂中，蔡老師指導學員進行網頁設計實作
+          </figcaption>
         </figure>
+
       </div>
     </div>
   </div>
@@ -1157,40 +1489,66 @@ footer {
 <!-- LEARNING -->
 <section class="section">
   <div class="container">
+
     <div class="section-heading reveal">
       <div>
         <div class="eyebrow">06 / LEARNING APPROACH</div>
         <h2>學習與成長<span class="gold">．</span></h2>
       </div>
-      <p>從認識自己到持續精進，建立能夠面對變化、解決問題的學習方法。</p>
+
+      <p>
+        從認識自己到持續精進，
+        建立能夠面對變化、解決問題的學習方法。
+      </p>
     </div>
 
     <div class="learning-grid">
+
       <article class="learning-step reveal">
         <div class="num">STEP 01</div>
         <h3>自我定位</h3>
-        <p>認識自身興趣、能力與目標，找到適合自己的學習方向。</p>
+        <p>
+          認識自身興趣、能力與目標，
+          找到適合自己的學習方向。
+        </p>
       </article>
+
       <article class="learning-step reveal delay-1">
         <div class="num">STEP 02</div>
         <h3>拆解目標</h3>
-        <p>將大目標分解為可執行的小任務，逐步建立學習架構。</p>
+        <p>
+          將大目標分解為可執行的小任務，
+          逐步建立學習架構。
+        </p>
       </article>
+
       <article class="learning-step reveal delay-2">
         <div class="num">STEP 03</div>
         <h3>累積實作</h3>
-        <p>透過實際操作與專題練習，將知識轉化為應用能力。</p>
+        <p>
+          透過實際操作與專題練習，
+          將知識轉化為應用能力。
+        </p>
       </article>
+
       <article class="learning-step reveal delay-1">
         <div class="num">STEP 04</div>
         <h3>善用 AI 與整合</h3>
-        <p>運用數位工具與 AI 輔助學習，提升效率並整合不同資源。</p>
+        <p>
+          運用數位工具與 AI 輔助學習，
+          提升效率並整合不同資源。
+        </p>
       </article>
+
       <article class="learning-step reveal delay-2">
         <div class="num">STEP 05</div>
         <h3>持續精進</h3>
-        <p>關注技術與產業趨勢，持續更新知識，培養長期競爭力。</p>
+        <p>
+          關注技術與產業趨勢，
+          持續更新知識，培養長期競爭力。
+        </p>
       </article>
+
     </div>
   </div>
 </section>
@@ -1198,12 +1556,17 @@ footer {
 <!-- FEATURE -->
 <section class="section feature" id="feature">
   <div class="container">
+
     <div class="section-heading reveal">
       <div>
         <div class="eyebrow">07 / OFFICIAL FEATURE</div>
         <h2>人物專訪<span class="gold">．</span></h2>
       </div>
-      <p>了解蔡老師投入職業訓練的歷程，以及對數位技能學習與人才培育的觀點。</p>
+
+      <p>
+        了解蔡老師投入職業訓練的歷程，
+        以及對數位技能學習與人才培育的觀點。
+      </p>
     </div>
 
     <a
@@ -1211,187 +1574,553 @@ footer {
       href="https://course.taiwanjobs.gov.tw/column/celebrity/detail?id=ed75dd66-e65e-4e37-a858-bcf61399324b"
       target="_blank"
       rel="noopener noreferrer">
+
       <div>
-        <div class="eyebrow">TAIWANJOBS / CELEBRITY STORY</div>
-        <h3>從設計專業到數位整合，讓技能成為改變的力量</h3>
-        <p>勞動部勞動力發展署職業訓練人物專訪｜2026.10.12</p>
+        <div class="eyebrow">
+          TAIWANJOBS / CELEBRITY STORY
+        </div>
+
+        <h3>
+          從設計專業到數位整合，讓技能成為改變的力量
+        </h3>
+
+        <p>
+          勞動部勞動力發展署職業訓練人物專訪｜2026.10.12
+        </p>
       </div>
-      <span class="feature-link">閱讀完整專訪 ↗</span>
+
+      <span class="feature-link">
+        閱讀完整專訪 ↗
+      </span>
+
     </a>
   </div>
 </section>
 
 </main>
 
+<!-- FOOTER -->
 <footer>
   <div class="container">
+
     <div class="footer-top">
       <div>
-        <div class="footer-name">蔡坤炎<span>KUN-YEN TSAI / DIGITAL INTEGRATION</span></div>
+        <div class="footer-name">
+          蔡坤炎
+          <span>KUN-YEN TSAI / DIGITAL INTEGRATION</span>
+        </div>
       </div>
+
       <p class="footer-note">
         整合設計思維與數位技術，<br>
         讓專業成為實務應用的力量。
       </p>
     </div>
+
     <div class="footer-bottom">
-      <span>© <span id="year"></span> KUN-YEN TSAI. ALL RIGHTS RESERVED.</span>
-      <span>數位整合應用｜設計・技術・教育</span>
+      <span>
+        © <span id="year"></span> KUN-YEN TSAI. ALL RIGHTS RESERVED.
+      </span>
+      <span>
+        數位整合應用｜設計・技術・教育
+      </span>
     </div>
+
   </div>
 </footer>
 
-<!-- Three.js: restrained metallic abstract object -->
+<!-- THREE.JS -->
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r152/three.min.js"></script>
 
 <script>
-/* Navigation */
+/* ==========================================
+   BASIC INTERACTION
+========================================== */
+
 const header = document.getElementById("header");
 const menuToggle = document.getElementById("menuToggle");
 const navLinks = document.getElementById("navLinks");
 
 window.addEventListener("scroll", () => {
   header.classList.toggle("scrolled", window.scrollY > 30);
-});
+}, { passive: true });
 
 menuToggle.addEventListener("click", () => {
-  navLinks.classList.toggle("open");
-  menuToggle.textContent = navLinks.classList.contains("open") ? "×" : "☰";
+  const isOpen = navLinks.classList.toggle("open");
+
+  menuToggle.textContent = isOpen ? "×" : "☰";
+  menuToggle.setAttribute("aria-expanded", String(isOpen));
 });
 
 document.querySelectorAll(".nav-links a").forEach(link => {
   link.addEventListener("click", () => {
     navLinks.classList.remove("open");
     menuToggle.textContent = "☰";
+    menuToggle.setAttribute("aria-expanded", "false");
   });
 });
 
-/* Scroll reveal */
-const revealObserver = new IntersectionObserver((entries) => {
-  entries.forEach(entry => {
-    if (entry.isIntersecting) {
-      entry.target.classList.add("visible");
-      revealObserver.unobserve(entry.target);
-    }
+document.getElementById("year").textContent =
+  new Date().getFullYear();
+
+/* ==========================================
+   SCROLL REVEAL
+========================================== */
+
+const revealElements = document.querySelectorAll(".reveal");
+
+if ("IntersectionObserver" in window) {
+  const revealObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("visible");
+        revealObserver.unobserve(entry.target);
+      }
+    });
+  }, {
+    threshold: 0.12
   });
-}, { threshold: 0.12 });
 
-document.querySelectorAll(".reveal").forEach(el => revealObserver.observe(el));
+  revealElements.forEach(el => revealObserver.observe(el));
+} else {
+  revealElements.forEach(el => el.classList.add("visible"));
+}
 
-document.getElementById("year").textContent = new Date().getFullYear();
+/* ==========================================
+   THREE.JS PREMIUM DIGITAL VISUAL
 
-/* Three.js subtle metallic orb */
-(function initOrb() {
+   Metallic Core
+   + Orbital Rings
+   + Fine Particle Field
+   + Dynamic Lighting
+   + Mouse Parallax
+========================================== */
+
+(function initPremiumScene() {
+
   const canvas = document.getElementById("orbCanvas");
-  if (!canvas || !window.THREE) return;
 
-  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (!canvas || !window.THREE) {
+    console.warn("Three.js 載入失敗，3D 動畫未啟動。");
+    return;
+  }
+
+  const THREE = window.THREE;
+
+  const reducedMotion = window.matchMedia(
+    "(prefers-reduced-motion: reduce)"
+  ).matches;
+
   const renderer = new THREE.WebGLRenderer({
-    canvas,
+    canvas: canvas,
     alpha: true,
-    antialias: true
+    antialias: true,
+    powerPreference: "high-performance"
   });
 
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.7));
-  renderer.setClearColor(0x000000, 0);
+  renderer.setPixelRatio(
+    Math.min(window.devicePixelRatio, 1.7)
+  );
+
+  renderer.outputColorSpace = THREE.SRGBColorSpace;
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  renderer.toneMappingExposure = 1.15;
 
   const scene = new THREE.Scene();
-  const camera = new THREE.PerspectiveCamera(38, 1, 0.1, 100);
-  camera.position.z = 5.3;
 
-  const group = new THREE.Group();
-  scene.add(group);
+  const camera = new THREE.PerspectiveCamera(
+    38,
+    1,
+    0.1,
+    100
+  );
 
-  const geometry = new THREE.IcosahedronGeometry(1.05, 3);
-  const material = new THREE.MeshStandardMaterial({
-    color: 0xb9b5aa,
-    metalness: 0.92,
-    roughness: 0.24,
-    flatShading: false
+  camera.position.set(0, 0, 6);
+
+  const mainGroup = new THREE.Group();
+  scene.add(mainGroup);
+
+  /* LIGHTING */
+
+  scene.add(
+    new THREE.AmbientLight(0xffffff, 0.65)
+  );
+
+  const keyLight = new THREE.DirectionalLight(
+    0xffe9c7,
+    3.2
+  );
+
+  keyLight.position.set(3, 4, 5);
+  scene.add(keyLight);
+
+  const silverLight = new THREE.PointLight(
+    0xcbd6e0,
+    2.5,
+    12
+  );
+
+  silverLight.position.set(-4, 1, 3);
+  scene.add(silverLight);
+
+  const goldLight = new THREE.PointLight(
+    0xbba77e,
+    2.2,
+    10
+  );
+
+  goldLight.position.set(2, -3, 2);
+  scene.add(goldLight);
+
+  const backLight = new THREE.PointLight(
+    0xffffff,
+    2.0,
+    10
+  );
+
+  backLight.position.set(0, 2, -4);
+  scene.add(backLight);
+
+  /* METALLIC CORE */
+
+  const coreGeometry = new THREE.IcosahedronGeometry(
+    0.95,
+    5
+  );
+
+  const coreMaterial = new THREE.MeshPhysicalMaterial({
+    color: 0xb9bec3,
+    metalness: 0.96,
+    roughness: 0.2,
+    clearcoat: 0.8,
+    clearcoatRoughness: 0.18
   });
 
-  const sphere = new THREE.Mesh(geometry, material);
-  group.add(sphere);
+  const core = new THREE.Mesh(
+    coreGeometry,
+    coreMaterial
+  );
 
-  const wire = new THREE.Mesh(
-    new THREE.IcosahedronGeometry(1.075, 2),
+  mainGroup.add(core);
+
+  /* INNER WIRE STRUCTURE */
+
+  const innerWireGeometry =
+    new THREE.IcosahedronGeometry(0.98, 2);
+
+  const innerWireMaterial =
     new THREE.MeshBasicMaterial({
-      color: 0xd0c2a2,
+      color: 0xe0d4b9,
       wireframe: true,
+      transparent: true,
+      opacity: 0.13
+    });
+
+  const innerWire = new THREE.Mesh(
+    innerWireGeometry,
+    innerWireMaterial
+  );
+
+  mainGroup.add(innerWire);
+
+  /* ORBITAL RINGS */
+
+  const ringBaseMaterial =
+    new THREE.MeshStandardMaterial({
+      color: 0xbba77e,
+      metalness: 0.9,
+      roughness: 0.3,
+      transparent: true,
+      opacity: 0.7
+    });
+
+  function createRing(radius, tube, rotation, opacity) {
+
+    const geometry = new THREE.TorusGeometry(
+      radius,
+      tube,
+      12,
+      180
+    );
+
+    const material = ringBaseMaterial.clone();
+    material.opacity = opacity;
+
+    const ring = new THREE.Mesh(
+      geometry,
+      material
+    );
+
+    ring.rotation.set(
+      rotation.x,
+      rotation.y,
+      rotation.z
+    );
+
+    mainGroup.add(ring);
+
+    return ring;
+  }
+
+  const ringA = createRing(
+    1.32,
+    0.009,
+    { x: 0.7, y: 0.25, z: 0.2 },
+    0.55
+  );
+
+  const ringB = createRing(
+    1.48,
+    0.006,
+    { x: 1.25, y: 0.5, z: 0.8 },
+    0.36
+  );
+
+  const ringC = createRing(
+    1.17,
+    0.004,
+    { x: 0.3, y: 1.1, z: 1.0 },
+    0.28
+  );
+
+  /* FINE PARTICLE FIELD */
+
+  const particleCount = 320;
+
+  const particlePositions = new Float32Array(
+    particleCount * 3
+  );
+
+  for (let i = 0; i < particleCount; i++) {
+
+    const radius = 1.7 + Math.random() * 1.5;
+    const theta = Math.random() * Math.PI * 2;
+    const phi = Math.acos(2 * Math.random() - 1);
+
+    particlePositions[i * 3] =
+      radius * Math.sin(phi) * Math.cos(theta);
+
+    particlePositions[i * 3 + 1] =
+      radius * Math.sin(phi) * Math.sin(theta);
+
+    particlePositions[i * 3 + 2] =
+      radius * Math.cos(phi);
+  }
+
+  const particleGeometry = new THREE.BufferGeometry();
+
+  particleGeometry.setAttribute(
+    "position",
+    new THREE.BufferAttribute(
+      particlePositions,
+      3
+    )
+  );
+
+  const particleMaterial = new THREE.PointsMaterial({
+    color: 0xd8d1c3,
+    size: 0.018,
+    transparent: true,
+    opacity: 0.55,
+    sizeAttenuation: true,
+    depthWrite: false
+  });
+
+  const particles = new THREE.Points(
+    particleGeometry,
+    particleMaterial
+  );
+
+  scene.add(particles);
+
+  /* FINE ACCENT LINE */
+
+  const accentCurve = new THREE.EllipseCurve(
+    0,
+    0,
+    1.75,
+    1.75,
+    0,
+    Math.PI * 2,
+    false,
+    0
+  );
+
+  const accentPoints = accentCurve
+    .getPoints(180)
+    .map(point =>
+      new THREE.Vector3(point.x, point.y, 0)
+    );
+
+  const accentGeometry = new THREE.BufferGeometry()
+    .setFromPoints(accentPoints);
+
+  const accentLine = new THREE.Line(
+    accentGeometry,
+    new THREE.LineBasicMaterial({
+      color: 0xbba77e,
       transparent: true,
       opacity: 0.13
     })
   );
-  group.add(wire);
 
-  scene.add(new THREE.AmbientLight(0xffffff, 0.55));
+  accentLine.rotation.set(0.8, 0.3, 0.4);
+  mainGroup.add(accentLine);
 
-  const keyLight = new THREE.DirectionalLight(0xffedcf, 2.3);
-  keyLight.position.set(3, 3, 4);
-  scene.add(keyLight);
+  /* MOUSE INTERACTION */
 
-  const rimLight = new THREE.PointLight(0x9ba8b5, 2.1, 8);
-  rimLight.position.set(-3, -1, 2);
-  scene.add(rimLight);
-
-  const softLight = new THREE.PointLight(0xffffff, 1.1, 8);
-  softLight.position.set(0, 3, -2);
-  scene.add(softLight);
-
-  let width = 0;
-  let height = 0;
-  let mouseX = 0;
-  let mouseY = 0;
+  let pointerX = 0;
+  let pointerY = 0;
   let targetX = 0;
   let targetY = 0;
-  let frameId = null;
+
+  window.addEventListener("pointermove", event => {
+
+    pointerX =
+      (event.clientX / window.innerWidth - 0.5) * 2;
+
+    pointerY =
+      (event.clientY / window.innerHeight - 0.5) * 2;
+
+  }, { passive: true });
+
+  /* RESIZE */
 
   function resize() {
+
     const rect = canvas.getBoundingClientRect();
-    width = rect.width;
-    height = rect.height;
-    if (!width || !height) return;
-    renderer.setSize(width, height, false);
-    camera.aspect = width / height;
+
+    if (!rect.width || !rect.height) return;
+
+    renderer.setSize(
+      rect.width,
+      rect.height,
+      false
+    );
+
+    camera.aspect = rect.width / rect.height;
     camera.updateProjectionMatrix();
   }
 
-  function animate() {
-    frameId = requestAnimationFrame(animate);
+  const resizeObserver = new ResizeObserver(resize);
+  resizeObserver.observe(canvas);
+
+  resize();
+
+  /* ANIMATION */
+
+  let frameId = null;
+  let running = false;
+
+  const clock = new THREE.Clock();
+
+  function render() {
+
+    if (!running) return;
+
+    frameId = requestAnimationFrame(render);
+
+    const elapsed = clock.getElapsedTime();
+
     if (!reducedMotion) {
-      targetX += (mouseY - targetX) * 0.025;
-      targetY += (mouseX - targetY) * 0.025;
-      group.rotation.y += 0.0025;
-      group.rotation.x += 0.001;
-      group.rotation.x += targetX * 0.0008;
-      group.rotation.y += targetY * 0.0008;
+
+      targetX += (
+        pointerY * 0.12 - targetX
+      ) * 0.025;
+
+      targetY += (
+        pointerX * 0.12 - targetY
+      ) * 0.025;
+
+      /* Main rotation */
+      mainGroup.rotation.x =
+        targetX + Math.sin(elapsed * 0.22) * 0.05;
+
+      mainGroup.rotation.y += 0.0018;
+      mainGroup.rotation.z = targetY;
+
+      /* Core rotation */
+      core.rotation.x += 0.001;
+      core.rotation.y += 0.002;
+
+      /* Orbital movement */
+      ringA.rotation.z += 0.0018;
+      ringB.rotation.x -= 0.0012;
+      ringC.rotation.y += 0.0015;
+
+      /* Particle movement */
+      particles.rotation.y += 0.00025;
+      particles.rotation.x += 0.00015;
+
+      /* Gentle breathing */
+      const breathing =
+        1 + Math.sin(elapsed * 0.8) * 0.018;
+
+      mainGroup.scale.setScalar(breathing);
+
+      /* Soft light variation */
+      goldLight.intensity =
+        2.0 + Math.sin(elapsed * 0.7) * 0.25;
     }
+
     renderer.render(scene, camera);
   }
 
-  canvas.addEventListener("pointermove", (event) => {
-    const rect = canvas.getBoundingClientRect();
-    mouseX = ((event.clientX - rect.left) / rect.width - 0.5) * 2;
-    mouseY = ((event.clientY - rect.top) / rect.height - 0.5) * 2;
-  });
+  function start() {
 
-  canvas.addEventListener("pointerleave", () => {
-    mouseX = 0;
-    mouseY = 0;
-  });
+    if (running) return;
 
-  const resizeObserver = new ResizeObserver(resize);
-  resizeObserver.observe(canvas);
-  resize();
-  animate();
+    running = true;
+    clock.start();
+    render();
+  }
 
-  document.addEventListener("visibilitychange", () => {
-    if (document.hidden) {
+  function stop() {
+
+    running = false;
+
+    if (frameId !== null) {
       cancelAnimationFrame(frameId);
-    } else {
-      animate();
+      frameId = null;
     }
+  }
+
+  /* Pause when browser tab is hidden */
+  document.addEventListener(
+    "visibilitychange",
+    () => {
+      if (document.hidden) {
+        stop();
+      } else {
+        start();
+      }
+    }
+  );
+
+  /* Cleanup */
+  window.addEventListener("beforeunload", () => {
+
+    stop();
+    resizeObserver.disconnect();
+
+    coreGeometry.dispose();
+    coreMaterial.dispose();
+
+    innerWireGeometry.dispose();
+    innerWireMaterial.dispose();
+
+    ringBaseMaterial.dispose();
+
+    particleGeometry.dispose();
+    particleMaterial.dispose();
+
+    accentGeometry.dispose();
+
+    renderer.dispose();
   });
+
+  start();
+
 })();
 </script>
 
